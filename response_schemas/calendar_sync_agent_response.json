@@ -1,0 +1,32 @@
+{
+  "agent_name": "Calendar Sync Agent",
+  "agent_id": "69a10677599c6561fdb6f79c",
+  "description": "Creates Google Calendar events for study blocks, exam reminders, milestone checkpoints, and pitch deadline alerts after user approves the generated plan",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "totalEventsCreated": "number",
+    "eventsSummary": {
+      "studyBlocks": "number",
+      "examReminders": "number",
+      "milestoneCheckpoints": "number",
+      "startupDeadlines": "number"
+    },
+    "calendarName": "string",
+    "syncStatus": "string",
+    "message": "string"
+  },
+  "example_response": {
+    "totalEventsCreated": 0,
+    "eventsSummary": {
+      "studyBlocks": 0,
+      "examReminders": 0,
+      "milestoneCheckpoints": 0,
+      "startupDeadlines": 0
+    },
+    "calendarName": "sample string",
+    "syncStatus": "sample string",
+    "message": "sample string"
+  }
+}

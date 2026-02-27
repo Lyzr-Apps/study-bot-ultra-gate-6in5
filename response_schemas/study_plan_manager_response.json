@@ -1,0 +1,116 @@
+{
+  "agent_name": "Study Plan Manager",
+  "agent_id": "69a10650d8049284e8798d99",
+  "description": "Coordinates sub-agents to produce a complete optimized study plan with schedule, milestones, and resources; aggregates results into a unified plan",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "planSummary": "string",
+    "weeklySchedule": [
+      {
+        "day": "string",
+        "timeBlocks": [
+          {
+            "startTime": "string",
+            "endTime": "string",
+            "subject": "string",
+            "type": "string",
+            "priority": "string"
+          }
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "id": "string",
+        "title": "string",
+        "description": "string",
+        "targetDate": "string",
+        "course": "string",
+        "status": "string",
+        "priority": "string"
+      }
+    ],
+    "resources": [
+      {
+        "title": "string",
+        "type": "string",
+        "url": "string",
+        "description": "string",
+        "course": "string",
+        "difficulty": "string",
+        "estimatedTime": "string"
+      }
+    ],
+    "studyMetrics": {
+      "totalStudyHours": "number",
+      "subjectDistribution": [
+        {
+          "subject": "string",
+          "hours": "number",
+          "percentage": "number"
+        }
+      ],
+      "examPrepHours": "number",
+      "startupHours": "number"
+    },
+    "recommendations": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "planSummary": "sample string",
+    "weeklySchedule": [
+      {
+        "day": "sample string",
+        "timeBlocks": [
+          {
+            "startTime": "sample string",
+            "endTime": "sample string",
+            "subject": "sample string",
+            "type": "sample string",
+            "priority": "sample string"
+          }
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "id": "sample string",
+        "title": "sample string",
+        "description": "sample string",
+        "targetDate": "sample string",
+        "course": "sample string",
+        "status": "sample string",
+        "priority": "sample string"
+      }
+    ],
+    "resources": [
+      {
+        "title": "sample string",
+        "type": "sample string",
+        "url": "sample string",
+        "description": "sample string",
+        "course": "sample string",
+        "difficulty": "sample string",
+        "estimatedTime": "sample string"
+      }
+    ],
+    "studyMetrics": {
+      "totalStudyHours": 0,
+      "subjectDistribution": [
+        {
+          "subject": "sample string",
+          "hours": 0,
+          "percentage": 0
+        }
+      ],
+      "examPrepHours": 0,
+      "startupHours": 0
+    },
+    "recommendations": [
+      "sample string"
+    ]
+  }
+}

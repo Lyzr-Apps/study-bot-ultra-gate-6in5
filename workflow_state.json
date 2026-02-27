@@ -1,0 +1,65 @@
+{
+  "agents": {
+    "Schedule Architect Agent": {
+      "agent_id": "69a10637d87a374ecae9699a",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "is_sub_agent": true,
+      "parent_agent_id": "69a10650d8049284e8798d99",
+      "tools": [],
+      "capabilities": ["text"],
+      "response_schema_file": "response_schemas/schedule_architect_agent_response.json"
+    },
+    "Resource Scout Agent": {
+      "agent_id": "69a106379195d30dcfc08f29",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "is_sub_agent": true,
+      "parent_agent_id": "69a10650d8049284e8798d99",
+      "tools": [],
+      "capabilities": ["text", "web_search"],
+      "response_schema_file": "response_schemas/resource_scout_agent_response.json"
+    },
+    "Study Plan Manager": {
+      "agent_id": "69a10650d8049284e8798d99",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "is_manager": true,
+      "managed_agents": [
+        "69a10637d87a374ecae9699a",
+        "69a106379195d30dcfc08f29"
+      ],
+      "tools": [],
+      "capabilities": ["text"],
+      "response_schema_file": "response_schemas/study_plan_manager_response.json"
+    },
+    "Calendar Sync Agent": {
+      "agent_id": "69a10677599c6561fdb6f79c",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "is_sub_agent": false,
+      "tools": [
+        {
+          "tool_name": "googlecalendar",
+          "tool_source": "composio",
+          "actions": [
+            "GOOGLECALENDAR_CREATE_EVENT",
+            "GOOGLECALENDAR_LIST_CALENDARS"
+          ]
+        }
+      ],
+      "capabilities": ["text", "google_calendar"],
+      "response_schema_file": "response_schemas/calendar_sync_agent_response.json"
+    }
+  },
+  "primary_agent_id": "69a10650d8049284e8798d99",
+  "calendar_agent_id": "69a10677599c6561fdb6f79c"
+}
